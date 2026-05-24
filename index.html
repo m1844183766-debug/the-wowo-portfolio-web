@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description" content="Wowo — Creative Designer Portfolio. Brand Design, Photography, AI VibeCoding & Art Toys.">
+  <title>Wowo — Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0A0A0A;
+      --color-bg-alt: #111111;
+      --color-surface: #1A1A1A;
+      --color-text: #F5F5F0;
+      --color-text-secondary: #A0A09A;
+      --color-text-tertiary: #5A5A55;
+      --color-accent: #FF4D4D;
+      --color-accent-hover: #FF6B6B;
+      --color-blue: #3B82F6;
+      --color-yellow: #FACC15;
+      --color-pink: #FF6B9D;
+      --color-green: #22D3EE;
+      --color-border: #2A2A2A;
+      --font-display: 'Anton', 'Impact', sans-serif;
+      --font-body: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+      --font-mono: 'Space Mono', 'Courier New', monospace;
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 8rem;
+      --space-2xl: 12rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: dark; font-size: 16px; scroll-margin-top: 80px; }
+    body {
+      font-family: var(--font-body); background-color: var(--color-bg); color: var(--color-text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    .skip-link {
+      position: absolute; top: -100%; left: var(--space-sm); padding: var(--space-xs) var(--space-sm);
+      background: var(--color-accent); color: #fff; font-size: 0.875rem; font-weight: 600;
+      z-index: 10000; border-radius: 4px; transition: top 0.2s;
+    }
+    .skip-link:focus { top: var(--space-sm); }
+
+    /* Noise Overlay */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9998; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Checkerboard */
+    .checkerboard {
+      background-image: linear-gradient(45deg,#1a1a1a 25%,transparent 25%),linear-gradient(-45deg,#1a1a1a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1a1a1a 75%),linear-gradient(-45deg,transparent 75%,#1a1a1a 75%);
+      background-size: 40px 40px; background-position: 0 0, 0 20px, 20px -20px, -20px 0; background-color: #111;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed; width: 20px; height: 20px; border: 2px solid var(--color-accent); border-radius: 50%;
+      pointer-events: none; z-index: 9999; mix-blend-mode: difference;
+      transition: width 0.3s var(--ease-spring), height 0.3s var(--ease-spring), border-color 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor--hover { width: 50px; height: 50px; border-color: var(--color-yellow); }
+    @media (pointer: coarse) { .cursor { display: none; } }
+
+    /* ═══ NAVIGATION ═══ */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 0; transition: background-color 0.4s var(--ease-out), backdrop-filter 0.4s var(--ease-out); }
+    .nav--scrolled { background-color: rgba(10,10,10,0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav__logo {
+      font-family: var(--font-display); font-size: 1.75rem; letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.3s; position: relative;
+    }
+    .nav__logo::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease-out); }
+    .nav__logo:hover { color: var(--color-accent); }
+    .nav__logo:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav__links { display: flex; align-items: center; gap: var(--space-md); list-style: none; }
+    .nav__link {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--color-text-secondary); transition: color 0.3s; position: relative;
+    }
+    .nav__link::before { content: '/'; margin-right: 0.25rem; color: var(--color-accent); opacity: 0; transition: opacity 0.3s; }
+    .nav__link:hover { color: var(--color-text); }
+    .nav__link:hover::before { opacity: 1; }
+    .nav__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+    .nav__cta {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.6rem 1.25rem; border: 2px solid var(--color-accent);
+      color: var(--color-accent); transition: background-color 0.3s, color 0.3s, transform 0.3s var(--ease-spring);
+    }
+    .nav__cta:hover { background-color: var(--color-accent); color: #fff; transform: scale(1.05); }
+    .nav__cta:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 4px; }
+    .nav__menu-btn { display: none; flex-direction: column; gap: 6px; padding: var(--space-xs); }
+    .nav__menu-btn span { display: block; width: 28px; height: 2px; background: var(--color-text); transition: transform 0.4s var(--ease-out), opacity 0.3s, background 0.3s; }
+    .nav__menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); background: var(--color-accent); }
+    .nav__menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav__menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); background: var(--color-accent); }
+    .nav__menu-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+    @media (max-width: 768px) {
+      .nav__menu-btn { display: flex; }
+      .nav__links { position: fixed; inset: 0; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-lg); background: var(--color-bg); opacity: 0; pointer-events: none; transition: opacity 0.4s var(--ease-out); }
+      .nav__links--open { opacity: 1; pointer-events: auto; }
+      .nav__link { font-size: 1.5rem; }
+      .nav__link::before { display: none; }
+    }
+
+    /* ═══ MARQUEE ═══ */
+    .marquee { overflow: hidden; white-space: nowrap; border-top: 2px solid var(--color-border); border-bottom: 2px solid var(--color-border); padding: 1rem 0; }
+    .marquee__track { display: inline-flex; animation: marquee 20s linear infinite; }
+    .marquee__item { font-family: var(--font-display); font-size: clamp(1.5rem,4vw,3rem); text-transform: uppercase; letter-spacing: 0.05em; padding: 0 var(--space-md); display: inline-flex; align-items: center; gap: var(--space-md); }
+    .marquee__item--accent { color: var(--color-accent); }
+    .marquee__item--blue { color: var(--color-blue); }
+    .marquee__item--yellow { color: var(--color-yellow); }
+    .marquee__dot { width: 12px; height: 12px; background: var(--color-accent); border-radius: 50%; flex-shrink: 0; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ═══ HERO — Main Page ═══ */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding: var(--space-xl) 0; position: relative; overflow: hidden;
+    }
+    .hero__bg-text {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-family: var(--font-display); font-size: clamp(8rem, 20vw, 18rem); text-transform: uppercase;
+      color: transparent; -webkit-text-stroke: 1px var(--color-border); white-space: nowrap;
+      pointer-events: none; user-select: none; opacity: 0.4;
+    }
+    .hero__content { position: relative; z-index: 1; }
+    .hero__label {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-md);
+      display: flex; align-items: center; gap: var(--space-sm);
+      opacity: 0; transform: translateY(20px); animation: heroFade 0.8s var(--ease-out) 0.2s forwards;
+    }
+    .hero__label-line { width: 40px; height: 2px; background: var(--color-accent); }
+    .hero__title {
+      font-family: var(--font-display); font-size: clamp(3.5rem, 10vw, 9rem); text-transform: uppercase;
+      line-height: 0.95; letter-spacing: -0.01em; margin-bottom: var(--space-md); text-wrap: balance;
+    }
+    .hero__title-line { display: block; opacity: 0; transform: translateY(60px) rotate(-2deg); animation: heroSlide 1s var(--ease-out) forwards; }
+    .hero__title-line:nth-child(1) { animation-delay: 0.3s; }
+    .hero__title-line:nth-child(2) { animation-delay: 0.45s; color: var(--color-accent); }
+    .hero__title-line:nth-child(3) { animation-delay: 0.6s; }
+    .hero__subtitle {
+      font-size: 1.125rem; font-weight: 300; color: var(--color-text-secondary); max-width: 500px;
+      margin-bottom: var(--space-lg); opacity: 0; transform: translateY(20px); animation: heroFade 0.8s var(--ease-out) 0.8s forwards;
+    }
+    .hero__tags {
+      display: flex; flex-wrap: wrap; gap: var(--space-xs);
+      opacity: 0; animation: heroFade 0.8s var(--ease-out) 1s forwards;
+    }
+    .hero__tag {
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.4rem 0.85rem; border: 1px solid var(--color-border);
+      color: var(--color-text-tertiary); transition: border-color 0.3s, color 0.3s, background-color 0.3s;
+    }
+    .hero__tag:hover { border-color: var(--color-accent); color: var(--color-accent); background: rgba(255,77,77,0.08); }
+    .hero__scroll {
+      position: absolute; bottom: var(--space-lg); right: var(--space-md);
+      display: flex; flex-direction: column; align-items: center; gap: var(--space-xs);
+      opacity: 0; animation: heroFade 0.8s var(--ease-out) 1.2s forwards;
+    }
+    .hero__scroll-text { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-tertiary); writing-mode: vertical-rl; }
+    .hero__scroll-line { width: 1px; height: 60px; background: var(--color-accent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes heroSlide { to { opacity: 1; transform: translateY(0) rotate(0deg); } }
+    @keyframes heroFade { to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollPulse { 0%,100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.4); opacity: 0.3; } }
+
+    /* ═══ SECTION HEADERS ═══ */
+    .section { padding: var(--space-xl) 0; }
+    .section-header { display: flex; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-lg); }
+    .section-header__number { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-accent); padding-bottom: 0.5rem; }
+    .section-header__title { font-family: var(--font-display); font-size: clamp(2.5rem,6vw,5rem); text-transform: uppercase; line-height: 1; letter-spacing: -0.01em; }
+    .section-header__line { flex: 1; height: 2px; background: var(--color-border); margin-bottom: 0.5rem; }
+
+    /* ═══ NATASHA PROJECT ═══ */
+    .natasha-section .section-header__title { color: var(--color-yellow); }
+    .natasha-showcase {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-md); align-items: start;
+    }
+    .natasha-main {
+      position: relative; border: 3px solid var(--color-yellow); overflow: hidden;
+      transition: transform 0.4s var(--ease-out); opacity: 0; transform: translateY(40px);
+    }
+    .natasha-main--visible { opacity: 1; transform: translateY(0); }
+    .natasha-main:hover { transform: rotate(-1deg) scale(1.02); }
+    .natasha-main img { width: 100%; display: block; filter: contrast(1.1) saturate(1.2); }
+    .natasha-badge {
+      position: absolute; top: -15px; right: -15px; width: 100px; height: 100px;
+      background: var(--color-accent); border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-family: var(--font-display); font-size: 0.875rem;
+      text-transform: uppercase; text-align: center; line-height: 1.1; color: #fff;
+      transform: rotate(15deg); box-shadow: 0 4px 20px rgba(255,77,77,0.4); z-index: 2;
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+    @keyframes badgePulse { 0%,100% { transform: rotate(15deg) scale(1); } 50% { transform: rotate(15deg) scale(1.08); } }
+    .natasha-details { display: flex; flex-direction: column; gap: var(--space-md); }
+    .natasha-text h3 {
+      font-family: var(--font-display); font-size: clamp(1.75rem,3vw,2.5rem); text-transform: uppercase;
+      line-height: 1.05; margin-bottom: var(--space-sm);
+    }
+    .natasha-text h3 span { color: var(--color-accent); }
+    .natasha-text p { font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.7; }
+    .natasha-variants { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-xs); }
+    .natasha-variant {
+      border: 2px solid var(--color-border); padding: var(--space-sm);
+      transition: border-color 0.3s, transform 0.3s var(--ease-spring);
+    }
+    .natasha-variant:hover { border-color: var(--color-pink); transform: translateY(-3px); }
+    .natasha-variant__num { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+    .natasha-variant__name { font-family: var(--font-display); font-size: 1.125rem; text-transform: uppercase; }
+    .natasha-sticker {
+      position: absolute; font-family: var(--font-display); font-size: 1rem; text-transform: uppercase;
+      padding: 0.5rem 1rem; background: var(--color-yellow); color: var(--color-bg);
+      transform: rotate(-8deg); z-index: 3; box-shadow: 3px 3px 0 var(--color-accent);
+    }
+    .natasha-sticker--1 { top: 20%; left: -10px; }
+    .natasha-sticker--2 { bottom: 15%; right: -10px; transform: rotate(5deg); background: var(--color-pink); }
+    .natasha-extra {
+      margin-top: var(--space-md); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);
+    }
+    .natasha-extra-img {
+      border: 2px solid var(--color-border); overflow: hidden; aspect-ratio: 4/3;
+      transition: border-color 0.3s, transform 0.3s var(--ease-spring);
+    }
+    .natasha-extra-img:hover { border-color: var(--color-yellow); transform: translateY(-3px); }
+    .natasha-extra-img img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 768px) {
+      .natasha-showcase { grid-template-columns: 1fr; }
+      .natasha-sticker { display: none; }
+      .natasha-extra { grid-template-columns: 1fr; }
+    }
+
+    /* ═══ PHOTOGRAPHY ═══ */
+    .photo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-sm); }
+    .photo-card {
+      position: relative; overflow: hidden; border: 1px solid var(--color-border); aspect-ratio: 3/4;
+      transition: border-color 0.4s, transform 0.4s var(--ease-out); opacity: 0; transform: translateY(30px);
+    }
+    .photo-card--visible { opacity: 1; transform: translateY(0); }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out), filter 0.6s; filter: grayscale(30%) brightness(0.85); }
+    .photo-card:hover { border-color: var(--color-blue); transform: scale(1.02); }
+    .photo-card:hover img { transform: scale(1.08); filter: grayscale(0%) brightness(1); }
+    .photo-card__info {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-md);
+      background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
+      transform: translateY(10px); opacity: 0; transition: opacity 0.4s, transform 0.4s var(--ease-out);
+    }
+    .photo-card:hover .photo-card__info { opacity: 1; transform: translateY(0); }
+    .photo-card__title { font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; }
+    .photo-card__meta { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-text-tertiary); letter-spacing: 0.1em; }
+    @media (max-width: 768px) { .photo-grid { grid-template-columns: 1fr; } .photo-card { aspect-ratio: 4/3; } }
+
+    /* ═══ GAME WEBSITE ═══ */
+    .game-section .section-header__title { color: var(--color-green); }
+    .game-scroll {
+      display: flex; gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; padding-bottom: var(--space-sm);
+      scrollbar-width: thin; scrollbar-color: var(--color-border) transparent;
+    }
+    .game-scroll::-webkit-scrollbar { height: 4px; }
+    .game-scroll::-webkit-scrollbar-track { background: transparent; }
+    .game-scroll::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+    .game-page {
+      flex: 0 0 85%; max-width: 900px; scroll-snap-align: center;
+      border: 1px solid var(--color-border); overflow: hidden; position: relative;
+      transition: border-color 0.4s, transform 0.4s var(--ease-out); opacity: 0; transform: translateY(30px);
+    }
+    .game-page--visible { opacity: 1; transform: translateY(0); }
+    .game-page:hover { border-color: var(--color-green); transform: translateY(-4px); }
+    .game-page img { width: 100%; display: block; transition: transform 0.6s var(--ease-out); }
+    .game-page:hover img { transform: scale(1.02); }
+    .game-page__label {
+      position: absolute; top: var(--space-sm); left: var(--space-sm);
+      font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.3rem 0.6rem; background: rgba(10,10,10,0.8);
+      backdrop-filter: blur(8px); color: var(--color-green); border: 1px solid var(--color-green);
+    }
+    .game-info { margin-top: var(--space-md); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    .game-desc h3 { font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin-bottom: var(--space-sm); }
+    .game-desc h3 span { color: var(--color-green); }
+    .game-desc p { font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.7; }
+    .game-tech { display: flex; flex-direction: column; gap: var(--space-xs); justify-content: center; }
+    .game-tech-item { display: flex; align-items: center; gap: var(--space-sm); padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); }
+    .game-tech-item:last-child { border-bottom: none; }
+    .game-tech-icon { font-size: 1.25rem; }
+    .game-tech-text { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); }
+    @media (max-width: 768px) { .game-page { flex: 0 0 92%; } .game-info { grid-template-columns: 1fr; } }
+
+    /* ═══ AI SKILLS ═══ */
+    .ai-section .section-header__title { color: var(--color-accent); }
+    .ai-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--space-sm); }
+    .ai-card {
+      border: 1px solid var(--color-border); padding: var(--space-md); position: relative; overflow: hidden;
+      transition: border-color 0.4s, transform 0.3s var(--ease-spring); opacity: 0; transform: translateY(30px);
+    }
+    .ai-card--visible { opacity: 1; transform: translateY(0); }
+    .ai-card:hover { border-color: var(--color-accent); transform: translateY(-4px); }
+    .ai-card__icon { font-size: 2rem; margin-bottom: var(--space-sm); display: block; }
+    .ai-card__title { font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; margin-bottom: var(--space-xs); }
+    .ai-card__desc { font-size: 0.8125rem; color: var(--color-text-secondary); line-height: 1.5; }
+    .ai-card__bg-num { position: absolute; top: -10px; right: 10px; font-family: var(--font-display); font-size: 5rem; color: var(--color-border); line-height: 1; pointer-events: none; user-select: none; }
+    @media (max-width: 768px) { .ai-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ═══ ABOUT ═══ */
+    .about-grid { display: grid; grid-template-columns: 0.6fr 1fr; gap: var(--space-xl); align-items: start; }
+    .about__left { position: sticky; top: 120px; }
+    .about__portrait {
+      width: 100%; aspect-ratio: 3/4; overflow: hidden; border: 3px solid var(--color-accent);
+      margin-bottom: var(--space-md); background: var(--color-surface); transition: transform 0.4s var(--ease-spring);
+    }
+    .about__portrait:hover { transform: rotate(2deg) scale(1.03); }
+    .about__portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .about__name { font-family: var(--font-display); font-size: 2.5rem; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .about__role { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-md); }
+    .about__socials { display: flex; gap: var(--space-xs); }
+    .about__social {
+      width: 40px; height: 40px; border: 2px solid var(--color-border); display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s, background-color 0.3s, color 0.3s, transform 0.3s var(--ease-spring);
+    }
+    .about__social:hover { border-color: var(--color-accent); background: var(--color-accent); color: #fff; transform: translateY(-3px); }
+    .about__social:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 2px; }
+    .about__social svg { width: 16px; height: 16px; }
+    .about__right { padding-top: var(--space-sm); }
+    .about__bio { margin-bottom: var(--space-lg); }
+    .about__bio p { font-size: 1rem; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: var(--space-md); }
+    .about__stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-md); padding: var(--space-md) 0;
+      border-top: 2px solid var(--color-border); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg);
+    }
+    .about__stat-number { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+    .about__stat-label { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-tertiary); margin-top: 0.25rem; }
+    .about__skills h3 { font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin-bottom: var(--space-md); }
+    .about__skill-row { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-border); }
+    .about__skill-row:last-child { border-bottom: none; }
+    .about__skill-cat { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); min-width: 110px; }
+    .about__skill-list { font-size: 0.875rem; color: var(--color-text-secondary); }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: var(--space-lg); } .about__left { position: static; } .about__portrait { max-width: 280px; } }
+
+    /* ═══ CONTACT ═══ */
+    .contact { text-align: center; padding: var(--space-xl) 0; }
+    .contact__label { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-sm); }
+    .contact__title { font-family: var(--font-display); font-size: clamp(2.5rem,7vw,6rem); text-transform: uppercase; line-height: 1; margin-bottom: var(--space-md); }
+    .contact__cta {
+      display: inline-flex; align-items: center; gap: var(--space-sm);
+      font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 1rem 2.5rem; border: 3px solid var(--color-accent);
+      color: var(--color-accent); margin-bottom: var(--space-lg); transition: background-color 0.3s, color 0.3s, transform 0.3s var(--ease-spring), box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .contact__cta::before { content: ''; position: absolute; inset: 0; background: var(--color-accent); transform: translateX(-101%); transition: transform 0.4s var(--ease-out); }
+    .contact__cta:hover::before { transform: translateX(0); }
+    .contact__cta:hover { color: #fff; transform: scale(1.05); box-shadow: 0 0 30px rgba(255,77,77,0.3); }
+    .contact__cta span { position: relative; z-index: 1; }
+    .contact__cta svg { position: relative; z-index: 1; transition: transform 0.3s var(--ease-out); }
+    .contact__cta:hover svg { transform: translateX(4px); }
+    .contact__cta:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 4px; }
+    .contact__details { display: flex; justify-content: center; gap: var(--space-lg); flex-wrap: wrap; }
+    .contact__detail { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text-tertiary); transition: color 0.3s; }
+    .contact__detail:hover { color: var(--color-accent); }
+    .contact__detail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+    /* ═══ FOOTER ═══ */
+    .footer { padding: var(--space-md) 0; border-top: 2px solid var(--color-border); }
+    .footer__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); }
+    .footer__text { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-text-tertiary); letter-spacing: 0.05em; }
+    .footer__color { display: flex; gap: 0.5rem; }
+    .footer__dot { width: 12px; height: 12px; border-radius: 50%; }
+
+    /* ═══ REVEAL ═══ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    .reveal--visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══ MAGNETIC ═══ */
+    .magnetic { transition: transform 0.3s var(--ease-out); }
+
+    /* ═══ REDUCED MOTION ═══ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+      .hero__label, .hero__title-line, .hero__subtitle, .hero__tags, .hero__scroll { opacity: 1; transform: none; }
+      .reveal, .photo-card, .ai-card, .game-page, .natasha-main { opacity: 1; transform: none; }
+      .marquee__track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo magnetic" aria-label="Wowo — Home">Wowo</a>
+      <ul class="nav__links" id="navLinks" role="list">
+        <li><a href="#natasha" class="nav__link">Natasha</a></li>
+        <li><a href="#photography" class="nav__link">Photo</a></li>
+        <li><a href="#game" class="nav__link">Game</a></li>
+        <li><a href="#ai" class="nav__link">AI</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#contact" class="nav__cta magnetic">Hire Me</a></li>
+      </ul>
+      <button class="nav__menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ═══ HERO — Main Page ═══ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__bg-text" aria-hidden="true">WOWO</div>
+      <div class="container hero__content">
+        <p class="hero__label">
+          <span class="hero__label-line" aria-hidden="true"></span>
+          Creative Designer &amp; Visual Storyteller
+        </p>
+        <h1 class="hero__title">
+          <span class="hero__title-line">Brand</span>
+          <span class="hero__title-line">Photography</span>
+          <span class="hero__title-line">&amp; AI VibeCoding</span>
+        </h1>
+        <p class="hero__subtitle">
+          以设计思维连接美学与技术，创造有温度的数字体验。擅长品牌视觉系统、摄影创作与 AI 辅助创意开发。
+        </p>
+        <div class="hero__tags">
+          <span class="hero__tag">Brand Design</span>
+          <span class="hero__tag">Photography</span>
+          <span class="hero__tag">Art Toys</span>
+          <span class="hero__tag">AI VibeCoding</span>
+          <span class="hero__tag">Creative Direction</span>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-text">Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item marquee__item--accent">Brand Design <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--blue">Photography <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--yellow">AI VibeCoding <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--accent">Art Toys <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--blue">Creative Direction <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--yellow">Visual Identity <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--accent">Brand Design <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--blue">Photography <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--yellow">AI VibeCoding <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--accent">Art Toys <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--blue">Creative Direction <span class="marquee__dot"></span></span>
+        <span class="marquee__item marquee__item--yellow">Visual Identity <span class="marquee__dot"></span></span>
+      </div>
+    </div>
+
+    <!-- ═══ 01 NATASHA — First Project ═══ -->
+    <section class="section natasha-section checkerboard" id="natasha" aria-label="Natasha Art Toy Series">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__number">01</span>
+          <h2 class="section-header__title">Creative Extension</h2>
+          <div class="section-header__line" aria-hidden="true"></div>
+        </div>
+        <div class="natasha-showcase reveal">
+          <div class="natasha-main" data-reveal>
+            <div class="natasha-badge" aria-hidden="true">New<br>Series</div>
+            <img src="images/natasha-series.jpg" alt="Natasha Blind Box Series — 6 collectible toy variants with pop art packaging" width="800" height="533" loading="lazy">
+            <div class="natasha-sticker natasha-sticker--1" aria-hidden="true">Squeeze Me!</div>
+            <div class="natasha-sticker natasha-sticker--2" aria-hidden="true">Collect All!</div>
+          </div>
+          <div class="natasha-details">
+            <div class="natasha-text">
+              <h3>Natasha <span>Blind Box</span> Series</h3>
+              <p>
+                「Natasha」是一个融合波普艺术、街头文化与 Kawaii 美学的概念玩具系列。6 款角色分别代表 Basic、Sleepy、Nurse、Chef、Artist、Sporty 六种生活状态，另设 1 款隐藏金色限定款。
+              </p>
+              <p>
+                包装设计借鉴 80-90 年代经典玩具 blister pack 语言，以高饱和色彩、棋盘格纹理与漫画风图形构建视觉系统，探讨消费文化与身份认同之间的关系。
+              </p>
+            </div>
+            <div class="natasha-variants">
+              <div class="natasha-variant"><div class="natasha-variant__num">01</div><div class="natasha-variant__name">Basic</div></div>
+              <div class="natasha-variant"><div class="natasha-variant__num">02</div><div class="natasha-variant__name">Sleepy</div></div>
+              <div class="natasha-variant"><div class="natasha-variant__num">03</div><div class="natasha-variant__name">Nurse</div></div>
+              <div class="natasha-variant"><div class="natasha-variant__num">04</div><div class="natasha-variant__name">Chef</div></div>
+              <div class="natasha-variant"><div class="natasha-variant__num">05</div><div class="natasha-variant__name">Artist</div></div>
+              <div class="natasha-variant"><div class="natasha-variant__num">06</div><div class="natasha-variant__name">Sporty</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="natasha-extra reveal">
+          <div class="natasha-extra-img">
+            <img src="images/natasha-gold.png" alt="Natasha Secret Gold Edition — limited chase variant" width="600" height="450" loading="lazy">
+          </div>
+          <div class="natasha-extra-img">
+            <img src="images/natasha-box.jpg" alt="Natasha Blind Box packaging — full product box design" width="600" height="450" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 02 PHOTOGRAPHY ═══ -->
+    <section class="section" id="photography" aria-label="Photography Work">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__number">02</span>
+          <h2 class="section-header__title">Photography</h2>
+          <div class="section-header__line" aria-hidden="true"></div>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-card" data-reveal>
+            <img src="images/photo-qinghai.jpg" alt="青海湖印象 — 风暴海景，戏剧性的云层与光线穿透暗色天幕" width="600" height="800" loading="lazy">
+            <div class="photo-card__info">
+              <h3 class="photo-card__title">青海湖印象</h3>
+              <p class="photo-card__meta">Landscape · Qinghai</p>
+            </div>
+          </div>
+          <div class="photo-card" data-reveal>
+            <img src="images/photo-guanyin.jpg" alt="观音圣像 — 金色莲座上的观音菩萨，两侧古塔耸立，光影庄严" width="600" height="800" loading="lazy">
+            <div class="photo-card__info">
+              <h3 class="photo-card__title">观音圣像</h3>
+              <p class="photo-card__meta">Culture · Temple</p>
+            </div>
+          </div>
+          <div class="photo-card" data-reveal>
+            <img src="images/photo-jiuzhai.jpg" alt="九寨沟印象 — 秋日山林，金黄与深绿交织的山峦层叠" width="600" height="800" loading="lazy">
+            <div class="photo-card__info">
+              <h3 class="photo-card__title">九寨沟印象</h3>
+              <p class="photo-card__meta">Nature · Jiuzhaigou</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 03 GAME WEBSITE ═══ -->
+    <section class="section game-section" id="game" aria-label="Game Website Design">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__number">03</span>
+          <h2 class="section-header__title">Game Website</h2>
+          <div class="section-header__line" aria-hidden="true"></div>
+        </div>
+        <div class="game-scroll">
+          <div class="game-page" data-reveal>
+            <span class="game-page__label">AI VibeCoding</span>
+            <img src="images/game-01.jpg" alt="农场模拟游戏官网 — 游戏特色展示页" width="900" height="1200" loading="lazy">
+          </div>
+          <div class="game-page" data-reveal>
+            <span class="game-page__label">AI VibeCoding</span>
+            <img src="images/game-02.jpg" alt="农场模拟游戏官网 — 烹饪工艺与四季风光展示" width="900" height="1200" loading="lazy">
+          </div>
+          <div class="game-page" data-reveal>
+            <span class="game-page__label">AI VibeCoding</span>
+            <img src="images/game-03.jpg" alt="农场模拟游戏官网 — 更多游戏内容展示" width="900" height="1200" loading="lazy">
+          </div>
+        </div>
+        <div class="game-info reveal">
+          <div class="game-desc">
+            <h3>AI 驱动的<span>游戏官网</span>设计</h3>
+            <p>
+              运用 AI VibeCoding 技术，从自然语言描述到完整前端页面的全流程实践。以「治愈系农场模拟游戏」为主题，设计了包含游戏特色、四季风光、农场图鉴等模块的沉浸式官网体验。
+            </p>
+          </div>
+          <div class="game-tech">
+            <div class="game-tech-item"><span class="game-tech-icon" aria-hidden="true">🤖</span><span class="game-tech-text">AI 辅助设计生成</span></div>
+            <div class="game-tech-item"><span class="game-tech-icon" aria-hidden="true">💻</span><span class="game-tech-text">HTML / CSS / JavaScript</span></div>
+            <div class="game-tech-item"><span class="game-tech-icon" aria-hidden="true">📱</span><span class="game-tech-text">响应式布局设计</span></div>
+            <div class="game-tech-item"><span class="game-tech-icon" aria-hidden="true">🎯</span><span class="game-tech-text">治愈系视觉语言</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 04 AI SKILLS ═══ -->
+    <section class="section ai-section" id="ai" aria-label="AI VibeCoding Skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__number">04</span>
+          <h2 class="section-header__title">AI VibeCoding</h2>
+          <div class="section-header__line" aria-hidden="true"></div>
+        </div>
+        <div class="ai-grid">
+          <div class="ai-card" data-reveal>
+            <span class="ai-card__bg-num" aria-hidden="true">01</span>
+            <span class="ai-card__icon" aria-hidden="true">⚡</span>
+            <h3 class="ai-card__title">Rapid Proto</h3>
+            <p class="ai-card__desc">AI 辅助快速原型设计，将创意概念转化为可交互的高保真原型。</p>
+          </div>
+          <div class="ai-card" data-reveal>
+            <span class="ai-card__bg-num" aria-hidden="true">02</span>
+            <span class="ai-card__icon" aria-hidden="true">🎨</span>
+            <h3 class="ai-card__title">Gen Design</h3>
+            <p class="ai-card__desc">借助 AI 生成式工具探索视觉创意的边界，加速设计迭代。</p>
+          </div>
+          <div class="ai-card" data-reveal>
+            <span class="ai-card__bg-num" aria-hidden="true">03</span>
+            <span class="ai-card__icon" aria-hidden="true">🧩</span>
+            <h3 class="ai-card__title">Automation</h3>
+            <p class="ai-card__desc">搭建 AI 驱动的自动化设计工作流，释放时间用于创意思考。</p>
+          </div>
+          <div class="ai-card" data-reveal>
+            <span class="ai-card__bg-num" aria-hidden="true">04</span>
+            <span class="ai-card__icon" aria-hidden="true">🚀</span>
+            <h3 class="ai-card__title">Vibe to Product</h3>
+            <p class="ai-card__desc">自然语言描述设计意图，AI 辅助生成完整前端代码与交互逻辑。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee 2 -->
+    <div class="marquee" aria-hidden="true" style="border-color: var(--color-accent);">
+      <div class="marquee__track" style="animation-direction: reverse;">
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Open to Internship 2026 <span class="marquee__dot" style="background: var(--color-yellow);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Let&apos;s Create Together <span class="marquee__dot" style="background: var(--color-accent);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Available Now <span class="marquee__dot" style="background: var(--color-blue);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Open to Internship 2026 <span class="marquee__dot" style="background: var(--color-yellow);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Let&apos;s Create Together <span class="marquee__dot" style="background: var(--color-accent);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Available Now <span class="marquee__dot" style="background: var(--color-blue);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Open to Internship 2026 <span class="marquee__dot" style="background: var(--color-yellow);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Let&apos;s Create Together <span class="marquee__dot" style="background: var(--color-accent);"></span></span>
+        <span class="marquee__item" style="color: var(--color-text-tertiary);">Available Now <span class="marquee__dot" style="background: var(--color-blue);"></span></span>
+      </div>
+    </div>
+
+    <!-- ═══ 05 ABOUT ═══ -->
+    <section class="section" id="about" aria-label="About">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__number">05</span>
+          <h2 class="section-header__title">About</h2>
+          <div class="section-header__line" aria-hidden="true"></div>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about__left">
+            <div class="about__portrait">
+              <img src="images/portrait.jpg" alt="Wowo — Creative Designer, 沙漠旅行人像" width="400" height="533" loading="lazy">
+            </div>
+            <h3 class="about__name">Wowo</h3>
+            <p class="about__role">Creative Designer</p>
+            <div class="about__socials">
+              <a href="mailto:1844183766@qq.com" class="about__social" aria-label="Email">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </a>
+              <a href="tel:18063210937" class="about__social" aria-label="Phone">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+              <a href="#" class="about__social" aria-label="Behance">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 11c1.93 0 3.5-1.57 3.5-3.5S9.43 4 7.5 4H2v7h5.5zm0 2H2v7h5.5C9.43 20 11 18.43 11 16.5S9.43 13 7.5 13zM22 8.5h-7V7h7v1.5zM18.5 10c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5c1.77 0 3.3-1.02 4.03-2.5h-2.2c-.45.62-1.13 1-1.83 1-1.1 0-2-.9-2-2h6.17c.03-.33.05-.66.05-1 0-2.49-2.01-4.5-4.5-4.5zm-2 3.5c.08-1.1.92-2 2-2s1.92.9 2 2h-4z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="about__right">
+            <div class="about__bio">
+              <p>我是 Wowo，一名热爱将设计美学与前沿技术融合的创意设计师。我相信好的设计不仅是视觉上的愉悦，更是解决问题的思维方式。</p>
+              <p>在品牌设计领域，我专注于为品牌构建独特的视觉语言；在摄影中，我追逐光影与自然的对话；而 AI VibeCoding 则为我打开了从灵感到产品的快速通道。同时，我也热衷于概念玩具与波普艺术创作，通过 Natasha 系列探索消费文化与身份认同的边界。</p>
+              <p>目前正在寻找 2026 暑期实习机会，期待与优秀的团队一起创造有影响力的设计作品。</p>
+            </div>
+            <div class="about__stats">
+              <div class="about__stat"><div class="about__stat-number">15+</div><div class="about__stat-label">Design Projects</div></div>
+              <div class="about__stat"><div class="about__stat-number">3+</div><div class="about__stat-label">AI Tools</div></div>
+              <div class="about__stat"><div class="about__stat-number">2yr</div><div class="about__stat-label">Experience</div></div>
+            </div>
+            <div class="about__skills">
+              <h3>Skills &amp; Tools</h3>
+              <div class="about__skill-row"><span class="about__skill-cat">Design</span><span class="about__skill-list">Figma · Photoshop · Illustrator · InDesign · After Effects</span></div>
+              <div class="about__skill-row"><span class="about__skill-cat">Photography</span><span class="about__skill-list">Lightroom · Capture One · Sony α7 Series · Landscape &amp; Culture</span></div>
+              <div class="about__skill-row"><span class="about__skill-cat">AI &amp; Dev</span><span class="about__skill-list">AI VibeCoding · Cursor · v0 · Bolt · HTML/CSS/JS · React Basics</span></div>
+              <div class="about__skill-row"><span class="about__skill-cat">Creative</span><span class="about__skill-list">Concept Art · Toy Design · Pop Art · Packaging Design · 3D Mockup</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <div class="container">
+        <p class="contact__label reveal">Let&apos;s Connect</p>
+        <h2 class="contact__title reveal">期待与你<br>合作</h2>
+        <a href="mailto:1844183766@qq.com" class="contact__cta magnetic reveal">
+          <span>联系我</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <div class="contact__details reveal">
+          <a href="mailto:1844183766@qq.com" class="contact__detail">1844183766@qq.com</a>
+          <a href="tel:18063210937" class="contact__detail">180&nbsp;6321&nbsp;0937</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p class="footer__text">&copy; 2026 Wowo. Designed with passion.</p>
+      <div class="footer__color" aria-hidden="true">
+        <span class="footer__dot" style="background: var(--color-accent);"></span>
+        <span class="footer__dot" style="background: var(--color-blue);"></span>
+        <span class="footer__dot" style="background: var(--color-yellow);"></span>
+        <span class="footer__dot" style="background: var(--color-pink);"></span>
+        <span class="footer__dot" style="background: var(--color-green);"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.querySelector('.cursor');
+    let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+      (function animCursor() { curX += (mouseX - curX) * 0.15; curY += (mouseY - curY) * 0.15; cursor.style.left = curX + 'px'; cursor.style.top = curY + 'px'; requestAnimationFrame(animCursor); })();
+      document.querySelectorAll('a, button, .photo-card, .ai-card, .natasha-variant, .game-page, .hero__tag').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('cursor--hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('cursor--hover'));
+      });
+    }
+
+    // Magnetic Buttons
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*0.3}px,${(e.clientY - r.top - r.height/2)*0.3}px)`; });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+    });
+
+    // Navigation
+    const nav = document.querySelector('.nav'), menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => { nav.classList.toggle('nav--scrolled', window.scrollY > 50); }, { passive: true });
+    menuBtn.addEventListener('click', () => { const o = menuBtn.getAttribute('aria-expanded') === 'true'; menuBtn.setAttribute('aria-expanded', String(!o)); navLinks.classList.toggle('nav__links--open'); document.body.style.overflow = o ? '' : 'hidden'; });
+    menuBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); menuBtn.click(); } });
+    navLinks.querySelectorAll('a').forEach(l => { l.addEventListener('click', () => { menuBtn.setAttribute('aria-expanded','false'); navLinks.classList.remove('nav__links--open'); document.body.style.overflow = ''; }); });
+
+    // Scroll Reveal
+    const revealObs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('reveal--visible','photo-card--visible','ai-card--visible','game-page--visible','natasha-main--visible'); revealObs.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal, [data-reveal]').forEach(el => revealObs.observe(el));
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { const id = this.getAttribute('href'); if (id === '#') return; const t = document.querySelector(id); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); } }); });
+
+    // Parallax on Hero bg text
+    const heroBg = document.querySelector('.hero__bg-text');
+    if (heroBg) { window.addEventListener('scroll', () => { heroBg.style.transform = `translate(-50%, calc(-50% + ${window.scrollY * 0.3}px))`; }, { passive: true }); }
+  </script>
+</body>
+</html>
